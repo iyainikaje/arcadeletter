@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0}html{height:100%}
 body{position:fixed;top:0;left:0;width:100%;height:var(--H,100%);display:grid;place-items:center;background:radial-gradient(#3a2a44,#14101a);font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden}
 button{cursor:pointer;font-family:inherit}
-#st{position:relative;width:min(100vw,calc(var(--H,100dvh)*9/16));aspect-ratio:9/16;container-type:inline-size;overflow:hidden;background:#ffd9e6;user-select:none;-webkit-tap-highlight-color:transparent}
+#st{position:relative;width:100vw;height:var(--H,100dvh);container-type:size;overflow:hidden;background:radial-gradient(circle at 30% 20%,#ffe3ee,#ffc2d8 50%,#c9a6e0);user-select:none;-webkit-tap-highlight-color:transparent}
 #cab{position:absolute;inset:0;transform-origin:50% 38.5%;transition:transform 1.8s var(--e);background:linear-gradient(#ffd9e6,#ffc2d8 30%,#ffe3ee);animation:cin 2.6s var(--e)}
 #cab.zoom{transform:translateY(11.5%) scale(1.3)}
 @keyframes cin{from{scale:1.12}}
@@ -111,6 +111,10 @@ input[type=range]{padding:0;accent-color:#ff5d9e}.lb{font-size:2cqw;opacity:.7}
 .sp{position:absolute;font-style:normal;animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.15;scale:.6}to{opacity:1;scale:1.2}}
 .orb{position:absolute;border-radius:50%;filter:blur(6cqw);background:#fff6;animation:fl 7s ease-in-out infinite alternate}
 .stk{position:absolute;font:600 2.5cqw Poppins,sans-serif;padding:1cqw 2.4cqw;border-radius:5cqw;background:#fffe;color:#a0406a;rotate:var(--r);text-shadow:none;box-shadow:0 1cqw 2cqw #0003;animation:fl 4s ease-in-out infinite alternate}
+.fr{display:flex}.fr .ph{flex:1;width:auto;height:auto}.ed .mf{cursor:pointer}
+#cab,#res,#in{container-type:inline-size}
+@media (min-aspect-ratio:4/5){#cab,#res,#in{inset:0 auto 0 50%;width:calc(var(--H,100dvh)*9/16);margin-left:calc(var(--H,100dvh)*-9/32)}}
+.mb{top:2cqmin;right:2cqmin;gap:1.5cqmin}.mb button{width:8cqmin;height:8cqmin;font-size:3.2cqmin}#cx{top:2cqmin;left:2cqmin;padding:1.5cqmin 3cqmin;font-size:2.8cqmin}
 </style></head><body>
 <div id="st">
 <svg width="0" height="0" style="position:absolute"><clipPath id="hc" clipPathUnits="objectBoundingBox"><path d="M.5,.96 C.1,.66 0,.42 0,.28 C0,.1 .13,0 .27,0 C.38,0 .46,.06 .5,.14 C.54,.06 .62,0 .73,0 C.87,0 1,.1 1,.28 C1,.42 .9,.66 .5,.96Z"/></clipPath></svg>
@@ -124,10 +128,10 @@ input[type=range]{padding:0;accent-color:#ff5d9e}.lb{font-size:2cqw;opacity:.7}
 <div id="res"><div id="cam" class="cam"></div></div><div id="in"></div>
 <button id="cx">✕ Tutup</button>
 <div class="mb"><button id="mp" title="Play/Pause">▶</button><button id="mm" title="Mute">🔊</button></div>
-<div class="cr">created by kaje</div></div>
+</div>
 <script>
 /* ===== CONFIG: ganti kode akses & URL musik di sini ===== */
-const CFG={code:'KAJE2026',music:''};
+const CFG={code:'KAJECANTIK',music:''};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FT=['Great Vibes','Pinyon Script','Caveat','Patrick Hand','Cormorant Garamond','Plus Jakarta Sans'];
@@ -135,7 +139,7 @@ const TP={cream:'Warm Cream Split',night:'Torn Paper & Night Sky',white:'Minimal
 const FR={stamp:'Perangko Bergerigi',oval:'Oval Klasik',polaroid:'Polaroid Tipis',heart:'Heart Locket'};
 const PAL={cream:['#ffe9a8','#f7b2bd'],night:['#0e1a38','#7a5c8f'],white:['#f2f2f2','#c9d6e8'],dusty:['#b5c8e3','#f2c6cf']};
 const FL={normal:'none',bw:'grayscale(1) contrast(1.05)',warm:'sepia(.35) saturate(1.25) hue-rotate(-8deg)'};
-const DC=[['photo2','Foto ke-2',77,41,1],['locket','Heart locket',88,20,1],['star1','Bintang 1',9,7,1],['star2','Bintang 2',93,8,1],['star3','Bintang 3',7,58,0],['heart','Sketch heart',90,55,1],['clip','Paperclip',38,15,1],['env','Amplop & seal',80,93,0],['bub','Speech bubble',78,24,0],['torn','Torn paper',24,96,0],['t1','By heart',13,24,1],['t2',"Letter's",58,16,0],['t3','Sweet things',88,50,0],['t4','LOVER',16,57,1],['t5','HOME',34,57,0],['date','Tanggal',70,57,1]];
+const DC=[['photo2','Foto ke-2',77,41,1],['locket','Heart locket',88,20,1],['star1','Bintang 1',9,7,1],['star2','Bintang 2',93,8,1],['star3','Bintang 3',7,58,0],['heart','Sketch heart',90,55,1],['clip','Paperclip',22,18.5,1],['env','Amplop & seal',80,93,0],['bub','Speech bubble',78,24,0],['torn','Torn paper',24,96,0],['t1','By heart',13,24,1],['t2',"Letter's",58,16,0],['t3','Sweet things',88,50,0],['t4','LOVER',16,57,1],['t5','HOME',34,57,0],['date','Tanggal',70,57,1]];
 const dflt=()=>({tpl:'cream',frame:'stamp',flt:'normal',sel:0,deco:Object.fromEntries(DC.map(([k,l,x,y,on])=>[k,{x,y,on}])),ph:[0,1,2,3,4,5,6,7].map(()=>({src:'',z:1,x:0,y:0})),f:{t:'Great Vibes',m:'Caveat',b:'Patrick Hand',l:'Cormorant Garamond'},bg:{c1:'',c2:'',pat:'none',op:.32,tx:''},title:'The Sweet Letter',from:'kaje',to:'You',date:'05.12',body:'Aku nggak tahu apakah kamu sadar betapa indahnya senyummu, tapi aku harap kamu tidak pernah berhenti membagikannya ke dunia.\n\nAda sesuatu darinya yang membuat hari paling biasa terasa sedikit lebih cerah. Terima kasih sudah jadi salah satu alasan di balik senyumku.',close:'With all my love, always ♡',music:''});
 let S=dflt(),step=0,mode='attract',fe=null;
 /* ===== Sheet renderer (dipakai builder & hasil akhir) ===== */
@@ -186,13 +190,14 @@ if(step==5)h=sel('Font Judul','t')+sel('Font From/To','m')+sel('Font Isi Surat',
 if(step==6)h=`<div class="lb">URL musik (opsional; kosong = ambient synth)</div><input data-f data-i="music" value="${esc(S.music)}" placeholder="https://…/lagu.mp3">`+ch('pv','▶ Preview Mode Hasil')+ch('gen','🔗 Generate Gift Link')+`<textarea id="lk" rows="4" readonly placeholder="link muncul di sini"></textarea><div class="lb" id="li"></div>`+ch('cp','Salin link');
 $('#ctl').innerHTML=h;fe=fl()[i]||null;mark()}
 /* ===== Kontrol: klik, input, drag dekorasi ===== */
-const AC={bg(k,v){S.bg[k]=v;ctl();upd()},bgr(){S.bg={c1:'',c2:'',pat:'none',op:.32,tx:''};ctl();upd()},set(k,v){S[k]=v;ctl();upd()},tg(k){S.deco[k].on=!S.deco[k].on;ctl();upd()},sel(k){S.sel=+k;ctl()},up(){$('#fi').click()},clr(){S.ph[S.sel]={src:'',z:1,x:0,y:0};ctl();upd()},rs(){DC.forEach(([q,l,x,y])=>{S.deco[q].x=x;S.deco[q].y=y});upd()},prev:()=>go(step-1),next:()=>go(step+1),start,pv:()=>openRes(true),gen,cp(){const l=$('#lk');if(!l.value)return;navigator.clipboard?.writeText(l.value).catch(()=>{l.select();document.execCommand('copy')});$('#li').textContent='✓ Link disalin'}};
+const AC={bg(k,v){S.bg[k]=v;ctl();upd()},bgr(){S.bg={c1:'',c2:'',pat:'none',op:.32,tx:''};ctl();upd()},set(k,v){S[k]=v;ctl();upd()},tg(k){S.deco[k].on=!S.deco[k].on;ctl();upd()},sel(k){S.sel=+k;ctl()},up(){$('#fi').click()},clr(){S.ph[S.sel]={src:'',z:1,x:0,y:0};ctl();upd()},rs(){DC.forEach(([q,l,x,y])=>{S.deco[q].x=x;S.deco[q].y=y});upd()},prev:()=>go(step-1),next:()=>go(step+1),start,pv:()=>openRes(true),gen:gen2,cp(){const l=$('#lk');if(!l.value)return;navigator.clipboard?.writeText(l.value).catch(()=>{l.select();document.execCommand('copy')});$('#li').textContent='✓ Link disalin'}};
 sc.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;fe=b;mark();const[a,k,v]=b.dataset.a.split(':');AC[a]&&AC[a](k,v)});
 sc.addEventListener('input',e=>{const t=e.target,k=t.dataset.i;if(!k)return;if(k.startsWith('p:'))S.ph[S.sel][k.slice(2)]=+t.value;else if(k.startsWith('f.'))S.f[k.slice(2)]=t.value;else if(k.startsWith('bg.'))S.bg[k.slice(3)]=k=='bg.op'?+t.value:t.value;else S[k]=t.value;upd()});
 sc.addEventListener('change',async e=>{const t=e.target;if(t.dataset.i=='music')Mus.reset();if(t.id!='fi')return;const fs=[...t.files];for(let i=0;i<fs.length;i++)S.ph[(S.sel+i)%8]={src:await lo(URL.createObjectURL(fs[i]),560,.68),z:1,x:0,y:0};ctl();upd()});
 sc.addEventListener('keydown',e=>{if(e.target.id=='cd'&&e.key=='Enter')start()});
 sc.addEventListener('pointerdown',e=>{const d=e.target.closest('.dc'),w=$('#shw');if(!d||!w||!w.contains(d))return;e.preventDefault();const r=w.querySelector('.sh').getBoundingClientRect(),k=d.dataset.k;S.deco[k].z=++zc;d.style.zIndex=zc;
 const mv=v=>{const x=Math.max(0,Math.min(100,(v.clientX-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(v.clientY-r.top)/r.height*100));S.deco[k].x=+x.toFixed(1);S.deco[k].y=+y.toFixed(1);d.style.left=x+'%';d.style.top=y+'%'},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+sc.addEventListener('click',e=>{const f=e.target.closest('.mf'),w=$('#shw');if(f&&w&&w.contains(f)){S.sel=0;if(step!=4){step=4;build()}else ctl();$('#fi').click()}});
 const lo=(src,m,q)=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};i.onerror=()=>r('');i.src=src});
 /* ===== Navigasi & joystick/tombol arcade ===== */
 function start(){if(mode=='attract'){const v=($('#cd').value||'').trim();if(v.toUpperCase()!==CFG.code.toUpperCase()){$('#ms').textContent='KODE SALAH ✕';scr.classList.remove('shk');void scr.offsetWidth;scr.classList.add('shk');return}Mus.play();$('#cab').classList.add('zoom');mode='build';step=1;setTimeout(build,600)}else openRes(true)}
@@ -222,7 +227,18 @@ async function dec(t){let b=unb(t.slice(1));if(t[0]=='z')b=new Uint8Array(await 
 async function gen(){const l=$('#lk'),i=$('#li');i.textContent='Memproses…';const base=location.href.split('#')[0];let u='';
 for(const[m,q]of[[560,.68],[420,.55],[320,.45],[240,.4]]){const o=JSON.parse(JSON.stringify(S));for(const p of o.ph)if(p.src)p.src=await lo(p.src,m,q);u=base+'#gift='+await enc(o);if(u.length<45000)break}
 l.value=u;i.textContent=`Ukuran ≈ ${(u.length/1024).toFixed(1)} KB `+(u.length>45000?'⚠ terlalu besar, kurangi jumlah foto agar aman dikirim lewat chat.':'✓ siap dibagikan, tanpa database.')}
-async function boot(){Mus.ui();const m=location.hash.match(/^#gift=(.+)/);if(m){try{S=Object.assign(dflt(),await dec(m[1]));while(S.ph.length<8)S.ph.push({src:'',z:1,x:0,y:0});S.bg=Object.assign({c1:'',c2:'',pat:'none',op:.32,tx:''},S.bg);$('#cab').style.display='none';openRes(false)}catch(e){alert('Link gift tidak valid atau rusak.');attract()}}else attract()}
+const df=(a,b)=>{if(typeof a!='object'||a===null||typeof b!='object'||b===null)return a===b?undefined:a;const o={};let n=0;for(const k in a){const v=df(a[k],b[k]);if(v!==undefined){o[k]=v;n++}}return n?o:undefined},
+mg=(b,p)=>{for(const k in p)b[k]=(p[k]&&typeof p[k]=='object'&&b[k]&&typeof b[k]=='object')?mg(b[k],p[k]):p[k];return b},
+blob=d=>{const a=atob(d.split(',')[1]),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:'image/jpeg'})};
+async function gen2(){const l=$('#lk'),i=$('#li');i.textContent='Memproses…';let as=null;try{as=await claude.use('assets')}catch(e){}
+const o=JSON.parse(JSON.stringify(S));delete o.sel;let inl=0;
+for(let k=0;k<o.ph.length;k++){const p=o.ph[k],s=S.ph[k];if(!s.src)continue;if(s.b&&s.bs===s.src){p.src='b:'+s.b;continue}
+let id=null;if(as)try{id=(await as.upload(blob(await lo(s.src,720,.78)))).id}catch(e){}
+if(id){s.b=id;s.bs=s.src;p.src='b:'+id}else{p.src=await lo(s.src,300,.4);inl=1}}
+for(const p of o.ph){delete p.b;delete p.bs}
+const u=location.href.split('#')[0]+'#gift='+await enc(df(o,dflt())||{});
+l.value=u;i.textContent=`Panjang link: ${u.length} karakter. `+(inl?'Foto tidak bisa disimpan terpisah, jadi link lebih panjang.':'Foto disimpan terpisah, link ringkas.')}
+async function boot(){Mus.ui();const m=location.hash.match(/^#gift=(.+)/);if(m){try{S=mg(dflt(),await dec(m[1]));S.ph.forEach(p=>{if((p.src||'').startsWith('b:'))p.src='/_blob/'+p.src.slice(2)});$('#cab').style.display='none';openRes(false)}catch(e){alert('Link gift tidak valid atau rusak.');attract()}}else attract()}
 const setH=()=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.documentElement.style.getPropertyValue('--H'))return;document.documentElement.style.setProperty('--H',innerHeight+'px')};setH();addEventListener('resize',setH);addEventListener('focusout',()=>setTimeout(setH,400));
 addEventListener('hashchange',()=>location.reload());boot();
 </script></body></html>
