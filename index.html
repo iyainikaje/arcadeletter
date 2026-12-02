@@ -92,12 +92,12 @@ input[type=range]{padding:0;accent-color:#ff5d9e}.lb{font-size:2cqw;opacity:.7}
 .rv .dc>*{animation:fl 5s ease-in-out infinite alternate}
 .rv .sh{animation:kb 24s ease-in-out infinite alternate}@keyframes kb{to{scale:1.035}}
 .bgp{mix-blend-mode:normal}input[type=color]{height:5cqw;padding:.3cqw}
-.pt{position:absolute;inset:0;--pc:#0000001c}.t-night .pt,.sh.cl .pt{--pc:#fff3}.sh.cd .pt{--pc:#0000001c}
+.pt{position:absolute;inset:0;--pc:#0000001c}.t-night .pt,.sh.tl .pt{--pc:#fff3}.sh.td .pt{--pc:#0000001c}
 .pt.dots{background:radial-gradient(var(--pc) 1.2cqw,#0000 1.3cqw) 0 0/6cqw 6cqw}
 .pt.stripes{background:repeating-linear-gradient(45deg,var(--pc) 0 2cqw,#0000 2cqw 4cqw)}
 .pt.grid{background:linear-gradient(var(--pc) .25cqw,#0000 .25cqw) 0 0/8cqw 8cqw,linear-gradient(90deg,var(--pc) .25cqw,#0000 .25cqw) 0 0/8cqw 8cqw}
 .pt.check{background:conic-gradient(var(--pc) 25%,#0000 0 50%,var(--pc) 0 75%,#0000 0) 0 0/10cqw 10cqw}
-.sh.cl{--ink:#fff;--tc:#fff;--ac:#ffd36e}.sh.cd{--ink:#2b2430;--tc:#7a2d45;--ac:#b5303f}.sh.cl .tn{background:#1b2540cc}
+.sh.tl{--ink:#fff;--tc:#fff;--ac:#ffd36e}.sh.td{--ink:#2b2430;--tc:#7a2d45;--ac:#b5303f}.sh.tl .tn{background:#1b2540cc}
 .amb{position:absolute;inset:0;pointer-events:none}.amb i{position:absolute;bottom:-6cqw;font-style:normal;color:#fff;opacity:0;text-shadow:0 0 1.5cqw var(--ac),0 0 .4cqw var(--ac);animation:up2 11s linear infinite}
 @keyframes up2{15%{opacity:.9}to{translate:3cqw -190cqw;rotate:120deg;opacity:0}}
 #in{font-family:Poppins,sans-serif}
@@ -131,7 +131,7 @@ input[type=range]{padding:0;accent-color:#ff5d9e}.lb{font-size:2cqw;opacity:.7}
 </div>
 <script>
 /* ===== CONFIG: ganti kode akses & URL musik di sini ===== */
-const CFG={code:'KAJECANTIK',music:''};
+const CFG={code:'KAJECANTIK',music:'musicarcade.mp3'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FT=['Great Vibes','Pinyon Script','Caveat','Patrick Hand','Cormorant Garamond','Plus Jakarta Sans'];
@@ -158,7 +158,7 @@ return`<div class="sh t-${S.tpl}${ed?' ed':''}${B.tx?' '+B.tx:''}" style="--ft:'
 /* ===== Musik: URL eksternal + fallback synth dreamy (Web Audio) ===== */
 const Mus={on:0,mute:0,a:null,syn:0,c:null,
 async play(){this.on=1;const u=S.music||CFG.music;if(u&&!this.syn){if(!this.a){this.a=new Audio(u);this.a.loop=true;this.a.onerror=()=>{this.syn=1;this.a=null;if(this.on)this.play()}}this.a.muted=!!this.mute;try{await this.a.play()}catch(e){this.syn=1;this.a=null;return this.play()}}else this.synth();this.ui()},
-pause(){this.on=0;this.a&&this.a.pause();if(this.c){clearInterval(this.t);clearInterval(this.b);this.t=this.b=0;this.m.gain.setTargetAtTime(0,this.c.currentTime,.3)}this.ui()},
+pause(){this.on=0;this.a&&this.a.pause();if(this.c){clearInterval(this.t);clearInterval(this.b);clearInterval(this.k);this.t=this.b=0;this.m.gain.setTargetAtTime(0,this.c.currentTime,.3)}this.ui()},
 reset(){this.a&&this.a.pause();this.a=null;this.syn=0;if(this.on){this.pause();this.play()}},
 tog(){this.on?this.pause():this.play()},mt(){this.mute=!this.mute;if(this.a)this.a.muted=this.mute;if(this.m)this.m.gain.setTargetAtTime(this.mute||!this.on?0:.5,this.c.currentTime,.2);this.ui()},
 ui(){$('#mp').textContent=this.on?'❚❚':'▶';$('#mm').textContent=this.mute?'🔇':'🔊'},
@@ -166,7 +166,11 @@ synth(){if(!this.c){const c=this.c=new(window.AudioContext||window.webkitAudioCo
 const cv=this.cv=c.createConvolver(),n=c.sampleRate*3.5,bf=c.createBuffer(2,n,c.sampleRate);for(let h=0;h<2;h++){const d=bf.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5)}cv.buffer=bf;
 const w=c.createGain();w.gain.value=.7;f.connect(m);f.connect(cv);cv.connect(w);w.connect(m);m.connect(c.destination);
 const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.08;lg.gain.value=320;l.connect(lg);lg.connect(f.frequency);l.start();this.i=-1}
-this.c.resume();this.m.gain.setTargetAtTime(this.mute?0:.5,this.c.currentTime,.8);if(!this.t){this.chord();this.t=setInterval(()=>this.chord(),7000);this.b=setInterval(()=>this.bell(),1700)}},
+this.c.resume();this.m.gain.setTargetAtTime(this.mute?0:.5,this.c.currentTime,.8);if(!this.t){this.chord();this.n=0;this.k=setInterval(()=>this.tick(),254);this.t=setInterval(()=>this.chord(),7000);this.b=setInterval(()=>this.bell(),1700)}},
+tick(){const c=this.c,t=c.currentTime,n=++this.n,ch=this.CH[this.i];
+if(n%4==1){const o=c.createOscillator(),e=c.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);e.gain.setValueAtTime(.7,t);e.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(e);e.connect(this.m);o.start(t);o.stop(t+.3)}
+if(n%2==0){if(!this.nb){const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nb=b}const s=c.createBufferSource(),h=c.createBiquadFilter(),e=c.createGain();s.buffer=this.nb;h.type='highpass';h.frequency.value=7000;e.gain.setValueAtTime(.12,t);e.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(h);h.connect(e);e.connect(this.m);s.start(t)}
+const o=c.createOscillator(),e=c.createGain();o.type='square';o.frequency.value=440*2**((ch[n%ch.length]+12-69)/12);e.gain.setValueAtTime(.03,t);e.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(e);e.connect(this.m);o.start(t);o.stop(t+.22)},
 CH:[[57,60,64,67,71],[53,57,60,64,67],[50,57,60,64,65],[52,59,62,67,71]],
 chord(){const c=this.c,t=c.currentTime,ch=this.CH[this.i=(this.i+1)%4],mf=n=>440*2**((n-69)/12);
 const nt=(fr,ty,g,at)=>{const o=c.createOscillator(),e=c.createGain();o.type=ty;o.frequency.value=fr;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+at);e.gain.linearRampToValueAtTime(0,t+8);o.connect(e);e.connect(this.f);o.start(t);o.stop(t+8.5);return o};
@@ -182,15 +186,15 @@ function ctl(){const i=fl().indexOf(fe),ch=(a,t,on)=>`<button class="ch${on?' on
 rg=(l,k,a,b,s,v)=>`<div class="lb">${l}</div><input type="range" data-f data-i="p:${k}" min="${a}" max="${b}" step="${s}" value="${v}">`,
 sel=(l,k)=>`<div class="lb">${l}</div><select data-f data-i="f.${k}">${FT.map(f=>`<option${S.f[k]==f?' selected':''}>${f}</option>`).join('')}</select>`,
 inp=(l,k)=>`<div class="lb">${l}</div><input data-f data-i="${k}" value="${esc(S[k])}">`;let h='';
-if(step==1){const B=S.bg;h=Object.entries(TP).map(([k,v])=>ch('set:tpl:'+k,v,S.tpl==k)).join('')+`<div class="lb">Latar hasil custom (opsional): warna 1 / warna 2</div><input type="color" data-f data-i="bg.c1" value="${B.c1||'#ffd9e6'}"><input type="color" data-f data-i="bg.c2" value="${B.c2||'#cfd9ff'}"><div class="lb">Pola</div>`+[['none','Polos'],['dots','Titik'],['stripes','Garis'],['grid','Grid'],['check','Kotak']].map(([k,v])=>ch('bg:pat:'+k,v,B.pat==k)).join('')+`<div class="lb">Warna teks</div>`+ch('bg:tx:','Otomatis',!B.tx)+ch('bg:tx:cd','Gelap',B.tx=='cd')+ch('bg:tx:cl','Terang',B.tx=='cl')+`<div class="lb">Opasitas foto latar (slot Background, step 4)</div><input type="range" data-f data-i="bg.op" min=".1" max="1" step=".05" value="${B.op}">`+ch('bgr','↺ Reset latar')}
+if(step==1){const B=S.bg;h=Object.entries(TP).map(([k,v])=>ch('set:tpl:'+k,v,S.tpl==k)).join('')+`<div class="lb">Latar hasil custom (opsional): warna 1 / warna 2</div><input type="color" data-f data-i="bg.c1" value="${B.c1||'#ffd9e6'}"><input type="color" data-f data-i="bg.c2" value="${B.c2||'#cfd9ff'}"><div class="lb">Pola</div>`+[['none','Polos'],['dots','Titik'],['stripes','Garis'],['grid','Grid'],['check','Kotak']].map(([k,v])=>ch('bg:pat:'+k,v,B.pat==k)).join('')+`<div class="lb">Warna teks</div>`+ch('bg:tx:','Otomatis',!B.tx)+ch('bg:tx:td','Gelap',B.tx=='td')+ch('bg:tx:tl','Terang',B.tx=='tl')+`<div class="lb">Opasitas foto latar (slot Background, step 4)</div><input type="range" data-f data-i="bg.op" min=".1" max="1" step=".05" value="${B.op}">`+ch('bgr','↺ Reset latar')}
 if(step==2)h=Object.entries(FR).map(([k,v])=>ch('set:frame:'+k,v,S.frame==k)).join('');
 if(step==3)h=`<div class="lb">Aktifkan elemen, lalu seret di kanvas →</div>`+DC.map(([k,l])=>ch('tg:'+k,l,S.deco[k].on)).join('')+ch('rs','↺ Reset posisi');
 if(step==4){const p=S.ph[S.sel];h=`<div class="lb">Pilih slot, lalu unggah (boleh banyak)</div>`+['Utama','Foto ke-2','Locket A','Locket B','Background','Awalan A','Awalan B','Awalan C'].map((n,k)=>ch('sel:'+k,n+(S.ph[k].src?' ✓':''),S.sel==k)).join('')+ch('up','⬆ Unggah foto')+`<input id="fi" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>`+rg('Zoom','z',1,3,.05,p.z)+rg('Geser X','x',-50,50,1,p.x)+rg('Geser Y','y',-50,50,1,p.y)+`<div class="lb">Filter (semua foto)</div>`+Object.keys(FL).map(f=>ch('set:flt:'+f,{normal:'Normal',bw:'B&W',warm:'Warm'}[f],S.flt==f)).join('')+ch('clr','🗑 Hapus foto slot ini')}
 if(step==5)h=sel('Font Judul','t')+sel('Font From/To','m')+sel('Font Isi Surat','b')+sel('Font Label','l')+inp('Judul','title')+inp('From','from')+inp('To','to')+inp('Tanggal','date')+`<div class="lb">Isi surat</div><textarea data-f data-i="body" rows="7">${esc(S.body)}</textarea>`+inp('Penutup','close');
-if(step==6)h=`<div class="lb">URL musik (opsional; kosong = ambient synth)</div><input data-f data-i="music" value="${esc(S.music)}" placeholder="https://…/lagu.mp3">`+ch('pv','▶ Preview Mode Hasil')+ch('gen','🔗 Generate Gift Link')+`<textarea id="lk" rows="4" readonly placeholder="link muncul di sini"></textarea><div class="lb" id="li"></div>`+ch('cp','Salin link');
+if(step==6)h=`<div class="lb">URL musik (opsional; kosong = ambient synth)</div><input data-f data-i="music" value="${esc(S.music)}" placeholder="https://…/lagu.mp3">`+`<div class="lb">Nama link hasil (huruf kecil/angka/minus)</div><input id="sn" data-f data-i="slug" value="${esc(S.slug||'')}" placeholder="contoh: untuk-sinta">`+ch('pv','▶ Preview Mode Hasil')+ch('gen','🔗 Generate Gift Link')+`<textarea id="lk" rows="4" readonly placeholder="link muncul di sini"></textarea><div class="lb" id="li"></div>`+ch('cp','Salin link');
 $('#ctl').innerHTML=h;fe=fl()[i]||null;mark()}
 /* ===== Kontrol: klik, input, drag dekorasi ===== */
-const AC={bg(k,v){S.bg[k]=v;ctl();upd()},bgr(){S.bg={c1:'',c2:'',pat:'none',op:.32,tx:''};ctl();upd()},set(k,v){S[k]=v;ctl();upd()},tg(k){S.deco[k].on=!S.deco[k].on;ctl();upd()},sel(k){S.sel=+k;ctl()},up(){$('#fi').click()},clr(){S.ph[S.sel]={src:'',z:1,x:0,y:0};ctl();upd()},rs(){DC.forEach(([q,l,x,y])=>{S.deco[q].x=x;S.deco[q].y=y});upd()},prev:()=>go(step-1),next:()=>go(step+1),start,pv:()=>openRes(true),gen:gen2,cp(){const l=$('#lk');if(!l.value)return;navigator.clipboard?.writeText(l.value).catch(()=>{l.select();document.execCommand('copy')});$('#li').textContent='✓ Link disalin'}};
+const AC={bg(k,v){S.bg[k]=v;ctl();upd()},bgr(){S.bg={c1:'',c2:'',pat:'none',op:.32,tx:''};ctl();upd()},set(k,v){S[k]=v;ctl();upd()},tg(k){S.deco[k].on=!S.deco[k].on;ctl();upd()},sel(k){S.sel=+k;ctl()},up(){$('#fi').click()},clr(){S.ph[S.sel]={src:'',z:1,x:0,y:0};ctl();upd()},rs(){DC.forEach(([q,l,x,y])=>{S.deco[q].x=x;S.deco[q].y=y});upd()},prev:()=>go(step-1),next:()=>go(step+1),start,pv:()=>openRes(true),gen:gen3,cp(){const l=$('#lk');if(!l.value)return;navigator.clipboard?.writeText(l.value).catch(()=>{l.select();document.execCommand('copy')});$('#li').textContent='✓ Link disalin'}};
 sc.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;fe=b;mark();const[a,k,v]=b.dataset.a.split(':');AC[a]&&AC[a](k,v)});
 sc.addEventListener('input',e=>{const t=e.target,k=t.dataset.i;if(!k)return;if(k.startsWith('p:'))S.ph[S.sel][k.slice(2)]=+t.value;else if(k.startsWith('f.'))S.f[k.slice(2)]=t.value;else if(k.startsWith('bg.'))S.bg[k.slice(3)]=k=='bg.op'?+t.value:t.value;else S[k]=t.value;upd()});
 sc.addEventListener('change',async e=>{const t=e.target;if(t.dataset.i=='music')Mus.reset();if(t.id!='fi')return;const fs=[...t.files];for(let i=0;i<fs.length;i++)S.ph[(S.sel+i)%8]={src:await lo(URL.createObjectURL(fs[i]),560,.68),z:1,x:0,y:0};ctl();upd()});
@@ -238,7 +242,21 @@ if(id){s.b=id;s.bs=s.src;p.src='b:'+id}else{p.src=await lo(s.src,300,.4);inl=1}}
 for(const p of o.ph){delete p.b;delete p.bs}
 const u=location.href.split('#')[0]+'#gift='+await enc(df(o,dflt())||{});
 l.value=u;i.textContent=`Panjang link: ${u.length} karakter. `+(inl?'Foto tidak bisa disimpan terpisah, jadi link lebih panjang.':'Foto disimpan terpisah, link ringkas.')}
-async function boot(){Mus.ui();const m=location.hash.match(/^#gift=(.+)/);if(m){try{S=mg(dflt(),await dec(m[1]));S.ph.forEach(p=>{if((p.src||'').startsWith('b:'))p.src='/_blob/'+p.src.slice(2)});$('#cab').style.display='none';openRes(false)}catch(e){alert('Link gift tidak valid atau rusak.');attract()}}else attract()}
+const RES=/^(settings|sidebar|customize|upgrade|downloads|comment-.*)$/i,slugOK=s=>/^[a-z0-9-]{3,30}$/.test(s)&&!RES.test(s);
+async function gen3(){const l=$('#lk'),i=$('#li'),nm=($('#sn').value||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
+if(!slugOK(nm)){i.textContent='Nama link 3-30 karakter: huruf kecil, angka, tanda minus.';return}
+i.textContent='Menyimpan…';let db=null;try{db=await claude.use('db')}catch(e){}
+if(!db){i.textContent='Penyimpanan tidak tersedia: buka halaman ini sebagai pemilik/editor dan pastikan sudah login.';return}
+try{const o=JSON.parse(JSON.stringify(S));delete o.sel;
+for(let k=0;k<o.ph.length;k++){const s=S.ph[k].src;if(!s)continue;let d='';for(const q of[.7,.5,.35]){d=await lo(s,640,q);if(d.length<200000)break}await db.doc('gp/'+nm+'-'+k).set({s:d});o.ph[k].src='1'}
+await db.doc('gifts/'+nm).set({d:JSON.stringify(o),t:Date.now()});
+l.value=location.href.split('#')[0]+'#'+nm;i.textContent='Tersimpan ✓ panjang link '+l.value.length+' karakter.'}catch(e){i.textContent='Gagal menyimpan: '+(e.message||e.code||e)}}
+function note(t){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;z-index:80;display:grid;place-items:center;text-align:center;padding:8cqmin;background:#ffd9e6;color:#8a2b52;font:600 3.6cqmin Poppins,sans-serif';d.textContent=t;$('#st').appendChild(d)}
+async function loadGift(h){$('#cab').style.display='none';let db=null;try{db=await claude.use('db')}catch(e){}
+if(!db)return note('Surat tidak bisa dimuat. Pastikan kamu sudah login ke claude.ai dan membuka link ini lagi.');
+try{const sn=await db.doc('gifts/'+h).get();if(!sn.exists)return note('Surat dengan nama "'+h+'" tidak ditemukan.');
+S=mg(dflt(),JSON.parse(sn.data().d));await Promise.all(S.ph.map(async(p,k)=>{if(p.src==='1'){const q=await db.doc('gp/'+h+'-'+k).get();p.src=q.exists?q.data().s:''}}));openRes(false)}catch(e){note('Gagal memuat surat.')}}
+async function boot(){Mus.ui();const m=location.hash.match(/^#gift=(.+)/);if(m){try{S=mg(dflt(),await dec(m[1]));S.ph.forEach(p=>{if((p.src||'').startsWith('b:'))p.src='/_blob/'+p.src.slice(2)});$('#cab').style.display='none';openRes(false)}catch(e){alert('Link gift tidak valid atau rusak.');attract()}}else if(slugOK(location.hash.slice(1)))loadGift(location.hash.slice(1));else attract()}
 const setH=()=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.documentElement.style.getPropertyValue('--H'))return;document.documentElement.style.setProperty('--H',innerHeight+'px')};setH();addEventListener('resize',setH);addEventListener('focusout',()=>setTimeout(setH,400));
 addEventListener('hashchange',()=>location.reload());boot();
 </script></body></html>
